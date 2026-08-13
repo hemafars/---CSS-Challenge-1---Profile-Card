@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Challenge 1 — Profile Card</title>
+  <style>
+    .container {}
+
+    .card {
+      width: 300px;
+      padding: 1rem;
+      margin: 0 auto;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 16px;
+      line-height: 1.2;
+      text-align: center;
+      background-color: gray;
+      box-shadow: 0px -1px 10px #dbc608;
+
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translatey(-1%);
+      box-shadow: 0px -1px 10px #161401;
+    }
+
+    .img {}
+
+    img {
+      max-width: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      width: 200px;
+      height: 200px;
+    }
+
+
+    .text {}
+
+    .links {
+      background-color: rgb(107, 105, 105);
+      padding: 0.5rem;
+    }
+
+    a {
+      text-decoration: none;
+      font-weight: bold;
+      outline: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      background-color: blue;
+      color: white;
+    }
+
+    a:hover {
+      background-color: green;
+
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <form action="">
+      <select name="" id="select">
+        <option value="1">أحمد محمد أحمد علي</option>
+        <option value="2">محمد حسن محمود </option>
+
+      </select>
+    </form>
+    <div class="card">
+
+    </div>
+  </div>
+</body>
+<script>
+  let card = document.querySelector(".card")
+  let employes = {
+    1: {
+      الاسم: "أحمد محمد أحمد علي",
+      image: "img/pexels-simon-robben-55958-614810.jpg",
+      الوظيفة: "مهندس برمجيات",
+      القسم: "تكنولوجيا المعلومات",
+      الخبرة: 5,
+      الراتب: 18000
+    },
+    2: {
+      الاسم: "محمد حسن محمود ",
+      image: "img/images.jpg",
+      الوظيفة: "محاسب مالي",
+      القسم: "الحسابات",
+      الخبرة: 7,
+      الراتب: 14000
+    }
+  }
+  let select = document.getElementById("select");
+  function showemploye() {
+    let employe = employes[select.value]
+    card.innerHTML = `
+      <div class="img">
+        <img src="${employe.image}" alt="">
+      </div>
+
+      <div class="text">
+        <h2>${employe.الاسم}</h2>
+        <p>${employe.الوظيفة}</p>
+      </div>
+
+      <div class="links">
+        <a href="">GitHub</a>
+        <a href="">Contact</a>
+      </div>
+  
+  `
+  }
+  showemploye()
+  select.addEventListener("change", showemploye)
+  console.log(employe)
+
+</script>
+
+</html>
